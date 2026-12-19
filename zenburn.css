@@ -1,0 +1,1437 @@
+/* ============================================================================
+ * Zenburn Theme for Typora
+ * ----------------------------------------------------------------------------
+ * Based on bbatsov/zenburn-emacs (v2.11.0)
+ * https://github.com/bbatsov/zenburn-emacs
+ *
+ * Original Zenburn theme for Vim by Jani Nurminen.
+ * Emacs port by Bozhidar Batsov.
+ *
+ * License: GPL-3.0 (matching upstream zenburn-emacs)
+ * ============================================================================ */
+
+:root {
+  /* --------------------------------------------------------------------------
+   * Upstream Zenburn Positional Palette (zenburn-default-colors-alist)
+   * -------------------------------------------------------------------------- */
+  --zenburn-fg-1: #656555;
+  --zenburn-fg-05: #989890;
+  --zenburn-fg: #dcdccc;
+  --zenburn-fg-p1: #ffffef;
+  --zenburn-fg-p2: #fffffd;
+
+  --zenburn-bg-2: #000000;
+  --zenburn-bg-1: #2b2b2b;
+  --zenburn-bg-08: #303030;
+  --zenburn-bg-05: #383838;
+  --zenburn-bg: #3f3f3f;
+  --zenburn-bg-p05: #494949;
+  --zenburn-bg-p1: #4f4f4f;
+  --zenburn-bg-p2: #5f5f5f;
+  --zenburn-bg-p3: #6f6f6f;
+
+  --zenburn-red-6: #6c3333;
+  --zenburn-red-5: #7c4343;
+  --zenburn-red-4: #8c5353;
+  --zenburn-red-3: #9c6363;
+  --zenburn-red-2: #ac7373;
+  --zenburn-red-1: #bc8383;
+  --zenburn-red: #cc9393;
+  --zenburn-red-p1: #dca3a3;
+  --zenburn-red-p2: #ecb3b3;
+
+  --zenburn-orange: #dfaf8f;
+
+  --zenburn-yellow-2: #d0bf8f;
+  --zenburn-yellow-1: #e0cf9f;
+  --zenburn-yellow: #f0dfaf;
+
+  --zenburn-green-5: #2f4f2f;
+  --zenburn-green-4: #3f5f3f;
+  --zenburn-green-3: #4f6f4f;
+  --zenburn-green-2: #5f7f5f;
+  --zenburn-green-1: #6f8f6f;
+  --zenburn-green: #7f9f7f;
+  --zenburn-green-p1: #8fb28f;
+  --zenburn-green-p2: #9fc59f;
+  --zenburn-green-p3: #afd8af;
+  --zenburn-green-p4: #bfebbf;
+
+  --zenburn-cyan: #93e0e3;
+
+  --zenburn-blue-p3: #bde0f3;
+  --zenburn-blue-p2: #ace0e3;
+  --zenburn-blue-p1: #94bff3;
+  --zenburn-blue: #8cd0d3;
+  --zenburn-blue-1: #7cb8bb;
+  --zenburn-blue-2: #6ca0a3;
+  --zenburn-blue-3: #5c888b;
+  --zenburn-blue-4: #4c7073;
+  --zenburn-blue-5: #366060;
+
+  --zenburn-magenta: #dc8cc3;
+
+  /* --------------------------------------------------------------------------
+   * Upstream Semantic Palette (zenburn-default-semantic-colors-alist)
+   * -------------------------------------------------------------------------- */
+  --zenburn-error: var(--zenburn-red);
+  --zenburn-warning: var(--zenburn-orange);
+  --zenburn-success: var(--zenburn-green);
+  --zenburn-info: var(--zenburn-blue);
+
+  --zenburn-comment: var(--zenburn-green);
+  --zenburn-comment-delimiter: var(--zenburn-green-2);
+  --zenburn-doc: var(--zenburn-green-p2);
+  --zenburn-string: var(--zenburn-red);
+  --zenburn-keyword: var(--zenburn-yellow);
+  --zenburn-function-name: var(--zenburn-cyan);
+  --zenburn-variable-name: var(--zenburn-orange);
+  --zenburn-type: var(--zenburn-blue-1);
+  --zenburn-constant: var(--zenburn-green-p4);
+  --zenburn-preprocessor: var(--zenburn-blue-p1);
+
+  --zenburn-diff-added-bg: #335533;
+  --zenburn-diff-added-fg: var(--zenburn-green);
+  --zenburn-diff-changed-bg: #555511;
+  --zenburn-diff-changed-fg: var(--zenburn-yellow-1);
+  --zenburn-diff-removed-bg: #553333;
+  --zenburn-diff-removed-fg: var(--zenburn-red-2);
+  --zenburn-diff-refine-added-bg: #338833;
+  --zenburn-diff-refine-added-fg: var(--zenburn-green-p4);
+  --zenburn-diff-refine-changed-bg: #888811;
+  --zenburn-diff-refine-changed-fg: var(--zenburn-yellow);
+  --zenburn-diff-refine-removed-bg: #883333;
+  --zenburn-diff-refine-removed-fg: var(--zenburn-red);
+
+  /* --------------------------------------------------------------------------
+   * Typora Core Theme Variables
+   * -------------------------------------------------------------------------- */
+  --bg-color: var(--zenburn-bg);
+  --text-color: var(--zenburn-fg);
+  --md-char-color: var(--zenburn-bg-p3);
+  --meta-content-color: var(--zenburn-fg-05);
+  --heading-char-color: var(--zenburn-bg-p3);
+
+  --side-bar-bg-color: var(--zenburn-bg-05);
+  --control-text-color: var(--zenburn-fg);
+  --control-text-hover-color: var(--zenburn-yellow);
+  --window-border: 1px solid var(--zenburn-bg-p1);
+
+  --active-file-bg-color: var(--zenburn-bg-p05);
+  --active-file-text-color: var(--zenburn-fg-p1);
+  --active-file-border-color: var(--zenburn-yellow);
+  --item-hover-bg-color: var(--zenburn-bg-p05);
+  --item-hover-text-color: var(--zenburn-fg-p1);
+
+  --primary-color: var(--zenburn-yellow);
+  --primary-btn-border-color: var(--zenburn-yellow-2);
+  --primary-btn-text-color: var(--zenburn-bg-1);
+
+  --select-text-bg-color: var(--zenburn-blue-5);
+  --select-text-font-color: var(--zenburn-fg-p1);
+
+  --search-select-bg-color: var(--zenburn-bg-p2);
+  --search-select-text-color: var(--zenburn-yellow-2);
+  --search-hit-bg-color: var(--zenburn-bg-05);
+
+  --blur-text-color: var(--zenburn-fg-1);
+  --rawblock-edit-panel-bd: var(--zenburn-bg-p1);
+  --drag-placeholder-color: var(--zenburn-bg-p2);
+  --table-border-color: var(--zenburn-bg-p2);
+
+  /* Code / diagram variables */
+  --mermaid-theme: dark;
+  --node-fill: var(--zenburn-bg-p05);
+  --node-border: var(--zenburn-bg-p3);
+  --cluster-fill: var(--zenburn-bg-05);
+  --cluster-border: var(--zenburn-bg-p2);
+  --edge-color: var(--zenburn-fg-05);
+  --active-toggle-btn-color: var(--zenburn-bg-p2);
+
+  /* Fonts */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+  --monospace: "JetBrains Mono", "Fira Code", "Maple Mono", "Cascadia Code",
+    "Source Code Pro", "DejaVu Sans Mono", Menlo, Monaco, Consolas,
+    "Courier New", monospace;
+}
+
+/* ============================================================================
+ * Base Document & Typography
+ * ============================================================================ */
+
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+content {
+  background-color: var(--bg-color);
+}
+
+#write {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 2.2rem 6rem;
+  color: var(--zenburn-fg);
+  background-color: var(--zenburn-bg);
+  caret-color: var(--zenburn-fg-p1);
+}
+
+#write > ul:first-child,
+#write > ol:first-child {
+  margin-top: 24px;
+}
+
+#write::after {
+  content: "";
+  display: block;
+  height: 4rem;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--select-text-bg-color);
+  color: var(--select-text-font-color);
+}
+
+/* Focus mode / Typewriter mode */
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) * {
+  color: var(--zenburn-fg-1) !important;
+}
+
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) img,
+.on-focus-mode .md-task-list-item:not(.md-focus-container) > input {
+  opacity: 0.45;
+}
+
+/* ============================================================================
+ * Headings (Mapped from org-level-1..6 / outline-1..6)
+ * ============================================================================ */
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  position: relative;
+  margin-top: 1.5em;
+  margin-bottom: 0.7em;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: text;
+}
+
+#write h1 tt,
+#write h1 code,
+#write h2 tt,
+#write h2 code,
+#write h3 tt,
+#write h3 code,
+#write h4 tt,
+#write h4 code,
+#write h5 tt,
+#write h5 code,
+#write h6 tt,
+#write h6 code {
+  font-size: inherit;
+}
+
+#write h1 {
+  font-size: 2em;
+  color: var(--zenburn-orange);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--zenburn-bg-p1);
+}
+
+#write h2 {
+  font-size: 1.55em;
+  color: var(--zenburn-green-p4);
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--zenburn-bg-p05);
+}
+
+#write h3 {
+  font-size: 1.3em;
+  color: var(--zenburn-blue-1);
+}
+
+#write h4 {
+  font-size: 1.12em;
+  color: var(--zenburn-yellow-2);
+}
+
+#write h5 {
+  font-size: 1.02em;
+  color: var(--zenburn-cyan);
+}
+
+#write h6 {
+  font-size: 0.95em;
+  color: var(--zenburn-green-p2);
+}
+
+#write h1:hover a.anchor,
+#write h2:hover a.anchor,
+#write h3:hover a.anchor,
+#write h4:hover a.anchor,
+#write h5:hover a.anchor,
+#write h6:hover a.anchor {
+  text-decoration: none;
+}
+
+/* ============================================================================
+ * Inline Elements & Paragraphs
+ * ============================================================================ */
+
+p,
+blockquote,
+ul,
+ol,
+dl,
+table {
+  margin: 0.85em 0;
+}
+
+/* Links (matching Zenburn `link` and `link-visited`) */
+a {
+  color: var(--zenburn-yellow);
+  text-decoration: underline;
+  text-decoration-color: var(--zenburn-yellow-2);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+a:hover {
+  color: var(--zenburn-orange);
+  text-decoration-color: var(--zenburn-orange);
+}
+
+a:visited {
+  color: var(--zenburn-yellow-2);
+}
+
+.md-link a,
+.md-url {
+  color: var(--zenburn-yellow);
+}
+
+/* Emphasis */
+strong {
+  color: var(--zenburn-fg-p1);
+  font-weight: 700;
+}
+
+em {
+  color: var(--zenburn-yellow-1);
+  font-style: italic;
+}
+
+del {
+  color: var(--zenburn-fg-05);
+  text-decoration-color: var(--zenburn-red-2);
+}
+
+u {
+  text-decoration-color: var(--zenburn-blue);
+  text-underline-offset: 2px;
+}
+
+/* Highlight (matching `markdown-highlighting-face`) */
+mark {
+  background-color: var(--zenburn-yellow);
+  color: var(--zenburn-bg);
+  padding: 0.08em 0.3em;
+  border-radius: 3px;
+}
+
+sub,
+sup {
+  color: var(--zenburn-blue-p1);
+  font-size: 0.78em;
+}
+
+/* Keyboard keys (matching `help-key-binding`) */
+kbd {
+  display: inline-block;
+  padding: 0.12em 0.42em;
+  font-family: var(--monospace);
+  font-size: 0.82em;
+  line-height: 1.25;
+  color: var(--zenburn-blue);
+  background-color: var(--zenburn-bg-1);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  box-shadow: none;
+  vertical-align: baseline;
+}
+
+/* Horizontal Rule */
+hr {
+  height: 1px;
+  margin: 1.8em 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--zenburn-bg-p2);
+}
+
+/* Images */
+#write img {
+  max-width: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--zenburn-bg-p1);
+}
+
+/* ============================================================================
+ * Blockquotes (matching `org-quote` / `message-cited-text`)
+ * ============================================================================ */
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.55em 1.1em;
+  color: var(--zenburn-fg);
+  background-color: var(--zenburn-bg-05);
+  border-left: 4px solid var(--zenburn-green);
+  border-radius: 0 4px 4px 0;
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote blockquote {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
+  background-color: var(--zenburn-bg-08);
+  border-left-color: var(--zenburn-green-p2);
+}
+
+blockquote blockquote blockquote {
+  border-left-color: var(--zenburn-cyan);
+}
+
+/* ============================================================================
+ * Lists & Task Lists
+ * ============================================================================ */
+
+ul,
+ol {
+  padding-left: 1.8em;
+}
+
+li > p {
+  margin: 0.35em 0;
+}
+
+li::marker {
+  color: var(--zenburn-green-p1);
+}
+
+/* Definition lists */
+dt {
+  font-weight: 700;
+  color: var(--zenburn-orange);
+  margin-top: 0.8em;
+}
+
+dd {
+  margin: 0.25em 0 0.6em 1.5em;
+  color: var(--zenburn-fg);
+}
+
+/* Task lists (matching `org-checkbox` / `org-done`) */
+.md-task-list-item {
+  list-style-type: none;
+}
+
+.md-task-list-item > input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1em;
+  height: 1em;
+  margin-left: -1.45em;
+  margin-top: 0.35em;
+  border: 1.5px solid var(--zenburn-bg-p3);
+  border-radius: 3px;
+  background-color: var(--zenburn-bg-1);
+  vertical-align: top;
+  cursor: pointer;
+  position: relative;
+}
+
+.md-task-list-item > input:hover {
+  border-color: var(--zenburn-yellow);
+}
+
+.md-task-list-item > input:checked {
+  background-color: var(--zenburn-green-2);
+  border-color: var(--zenburn-green-p1);
+}
+
+.md-task-list-item > input:checked::after {
+  content: "";
+  position: absolute;
+  left: 0.27em;
+  top: 0.08em;
+  width: 0.28em;
+  height: 0.56em;
+  border: solid var(--zenburn-fg-p1);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.md-task-list-item.task-list-done {
+  color: var(--zenburn-fg-05);
+}
+
+/* ============================================================================
+ * Tables (matching `org-table` / `org-table-header`)
+ * ============================================================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: 1px solid var(--zenburn-bg-p2);
+  font-size: 0.95em;
+}
+
+table tr {
+  background-color: var(--zenburn-bg);
+  border-top: 1px solid var(--zenburn-bg-p2);
+}
+
+table tbody tr:nth-child(2n) {
+  background-color: var(--zenburn-bg-05);
+}
+
+table tbody tr:hover {
+  background-color: var(--zenburn-bg-p05);
+}
+
+table thead tr,
+table tr th {
+  background-color: var(--zenburn-bg-p1);
+  color: var(--zenburn-yellow);
+  font-weight: 700;
+  border: 1px solid var(--zenburn-bg-p2);
+  padding: 0.5em 0.85em;
+  text-align: left;
+}
+
+table tr td {
+  color: var(--zenburn-fg);
+  border: 1px solid var(--zenburn-bg-p2);
+  padding: 0.48em 0.85em;
+}
+
+/* Table edit toolbar */
+.ty-table-edit {
+  background-color: var(--zenburn-bg-1);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-radius: 4px;
+  color: var(--zenburn-fg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ty-table-edit button:hover {
+  background-color: var(--zenburn-bg-p05);
+  color: var(--zenburn-yellow);
+}
+
+/* ============================================================================
+ * Inline Code & Code Blocks
+ * ============================================================================ */
+
+code,
+tt {
+  font-family: var(--monospace);
+  font-size: 0.9em;
+  color: var(--zenburn-cyan);
+  background-color: var(--zenburn-bg-08);
+  border: 1px solid var(--zenburn-bg-p05);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+pre {
+  font-family: var(--monospace);
+}
+
+pre code {
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Fenced code blocks */
+.md-fences {
+  margin: 1.1em 0;
+  padding: 0.85em 1em;
+  font-family: var(--monospace);
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: var(--zenburn-fg);
+  background-color: var(--zenburn-bg-05);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.md-fences .code-tooltip {
+  background-color: var(--zenburn-bg-1);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-radius: 0 0 4px 4px;
+  color: var(--zenburn-fg-05);
+  box-shadow: none;
+}
+
+.md-fences .code-tooltip input,
+.md-fences .code-tooltip .ty-input {
+  color: var(--zenburn-yellow);
+  background-color: transparent;
+}
+
+/* ============================================================================
+ * CodeMirror Syntax Highlighting (.cm-s-inner)
+ * Mapped faithfully from Zenburn `font-lock-*` faces
+ * ============================================================================ */
+
+.cm-s-inner {
+  background-color: var(--zenburn-bg-05);
+  color: var(--zenburn-fg);
+  font-family: var(--monospace);
+}
+
+.cm-s-inner .CodeMirror-gutters {
+  background-color: var(--zenburn-bg-08);
+  border-right: 1px solid var(--zenburn-bg-p1);
+  color: var(--zenburn-bg-p3);
+}
+
+.cm-s-inner .CodeMirror-linenumber {
+  color: var(--zenburn-bg-p3);
+  padding: 0 8px 0 4px;
+}
+
+.cm-s-inner .CodeMirror-cursor {
+  border-left: 1.5px solid var(--zenburn-fg-p1);
+}
+
+.cm-s-inner div.CodeMirror-selected,
+.cm-s-inner.CodeMirror-focused div.CodeMirror-selected {
+  background-color: var(--zenburn-blue-5);
+}
+
+.cm-s-inner .CodeMirror-activeline-background {
+  background-color: var(--zenburn-bg-p05);
+}
+
+.cm-s-inner .CodeMirror-activeline-gutter .CodeMirror-linenumber {
+  color: var(--zenburn-yellow-2);
+}
+
+.cm-s-inner .CodeMirror-matchingbracket {
+  color: var(--zenburn-cyan) !important;
+  background-color: var(--zenburn-bg-p1);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cm-s-inner .CodeMirror-nonmatchingbracket {
+  color: var(--zenburn-bg);
+  background-color: var(--zenburn-red);
+  font-weight: 700;
+}
+
+/* Syntax tokens */
+.cm-s-inner .cm-comment {
+  color: var(--zenburn-comment);
+}
+
+.cm-s-inner .cm-string,
+.cm-s-inner .cm-string-2 {
+  color: var(--zenburn-string);
+}
+
+.cm-s-inner .cm-keyword {
+  color: var(--zenburn-keyword);
+  font-weight: 700;
+}
+
+.cm-s-inner .cm-builtin {
+  color: var(--zenburn-fg);
+  font-weight: 700;
+}
+
+.cm-s-inner .cm-def,
+.cm-s-inner .cm-callee {
+  color: var(--zenburn-function-name);
+}
+
+.cm-s-inner .cm-variable {
+  color: var(--zenburn-fg);
+}
+
+.cm-s-inner .cm-variable-2 {
+  color: var(--zenburn-variable-name);
+}
+
+.cm-s-inner .cm-variable-3 {
+  color: var(--zenburn-type);
+}
+
+.cm-s-inner .cm-property {
+  color: var(--zenburn-variable-name);
+}
+
+.cm-s-inner .cm-type {
+  color: var(--zenburn-type);
+}
+
+.cm-s-inner .cm-number {
+  color: var(--zenburn-constant);
+}
+
+.cm-s-inner .cm-atom {
+  color: var(--zenburn-constant);
+}
+
+.cm-s-inner .cm-meta,
+.cm-s-inner .cm-qualifier {
+  color: var(--zenburn-preprocessor);
+}
+
+.cm-s-inner .cm-operator,
+.cm-s-inner .cm-bracket,
+.cm-s-inner .cm-punctuation {
+  color: var(--zenburn-fg);
+}
+
+.cm-s-inner .cm-tag {
+  color: var(--zenburn-blue);
+}
+
+.cm-s-inner .cm-attribute {
+  color: var(--zenburn-orange);
+}
+
+.cm-s-inner .cm-header {
+  color: var(--zenburn-orange);
+  font-weight: 700;
+}
+
+.cm-s-inner .cm-quote {
+  color: var(--zenburn-doc);
+}
+
+.cm-s-inner .cm-link {
+  color: var(--zenburn-yellow);
+  text-decoration: underline;
+}
+
+.cm-s-inner .cm-em {
+  font-style: italic;
+}
+
+.cm-s-inner .cm-strong {
+  font-weight: 700;
+  color: var(--zenburn-fg-p1);
+}
+
+.cm-s-inner .cm-hr {
+  color: var(--zenburn-bg-p3);
+}
+
+.cm-s-inner .cm-error {
+  color: var(--zenburn-error);
+  background-color: var(--zenburn-diff-removed-bg);
+}
+
+.cm-s-inner .cm-searching {
+  color: var(--zenburn-yellow-2);
+  background-color: var(--zenburn-bg-p2);
+  font-weight: 700;
+}
+
+.cm-s-inner .cm-negative {
+  color: var(--zenburn-diff-removed-fg);
+  background-color: var(--zenburn-diff-removed-bg);
+}
+
+.cm-s-inner .cm-positive {
+  color: var(--zenburn-diff-added-fg);
+  background-color: var(--zenburn-diff-added-bg);
+}
+
+/* ============================================================================
+ * Source Code Mode (#typora-source / .cm-s-typora-default)
+ * ============================================================================ */
+
+#typora-source {
+  background-color: var(--zenburn-bg);
+  color: var(--zenburn-fg);
+  font-family: var(--monospace);
+}
+
+.cm-s-typora-default .CodeMirror-cursor {
+  border-left: 1.5px solid var(--zenburn-fg-p1);
+}
+
+.cm-s-typora-default .CodeMirror-gutters {
+  background-color: var(--zenburn-bg-05);
+  border-right: 1px solid var(--zenburn-bg-p1);
+}
+
+.cm-s-typora-default .CodeMirror-linenumber {
+  color: var(--zenburn-bg-p3);
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+  background-color: var(--zenburn-bg-p05);
+}
+
+.cm-s-typora-default .cm-header {
+  color: var(--zenburn-orange);
+  font-weight: 700;
+}
+
+.cm-s-typora-default .cm-header-2 {
+  color: var(--zenburn-green-p4);
+}
+
+.cm-s-typora-default .cm-header-3 {
+  color: var(--zenburn-blue-1);
+}
+
+.cm-s-typora-default .cm-header-4 {
+  color: var(--zenburn-yellow-2);
+}
+
+.cm-s-typora-default .cm-header-5 {
+  color: var(--zenburn-cyan);
+}
+
+.cm-s-typora-default .cm-header-6 {
+  color: var(--zenburn-green-p2);
+}
+
+.cm-s-typora-default .cm-link,
+.cm-s-typora-default .cm-url {
+  color: var(--zenburn-yellow);
+}
+
+.cm-s-typora-default .cm-code,
+.cm-s-typora-default .cm-comment {
+  color: var(--zenburn-cyan);
+}
+
+.cm-s-typora-default .cm-atom,
+.cm-s-typora-default .cm-quote,
+.cm-s-typora-default .cm-meta {
+  color: var(--zenburn-green-p2);
+}
+
+.cm-s-typora-default .cm-tag {
+  color: var(--zenburn-blue);
+}
+
+.cm-s-typora-default .cm-attribute {
+  color: var(--zenburn-orange);
+}
+
+.cm-s-typora-default .cm-string {
+  color: var(--zenburn-string);
+}
+
+.cm-s-typora-default .cm-overlay.CodeMirror-selectedtext,
+.cm-s-typora-default .CodeMirror-selected {
+  background-color: var(--zenburn-blue-5);
+}
+
+.typora-sourceview-on #toggle-sourceview-btn {
+  background-color: var(--zenburn-bg-p1);
+  color: var(--zenburn-yellow);
+}
+
+/* ============================================================================
+ * YAML Frontmatter, Footnotes, TOC, Math, HTML Raw Blocks
+ * ============================================================================ */
+
+pre.md-meta-block {
+  padding: 0.75em 1em;
+  margin-bottom: 1.5em;
+  font-family: var(--monospace);
+  font-size: 0.88em;
+  color: var(--zenburn-fg-05);
+  background-color: var(--zenburn-bg-08);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-radius: 4px;
+}
+
+.md-toc {
+  margin: 1.2em 0;
+  padding: 0.7em 1em;
+  background-color: var(--zenburn-bg-05);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-radius: 4px;
+}
+
+.md-toc-content {
+  padding: 0.2em 0;
+}
+
+.md-toc-inner {
+  color: var(--zenburn-yellow);
+  text-decoration: none;
+}
+
+.md-toc-inner:hover {
+  color: var(--zenburn-orange);
+  text-decoration: underline;
+}
+
+.md-toc-h1 .md-toc-inner {
+  color: var(--zenburn-orange);
+  font-weight: 700;
+}
+
+/* Footnotes (matching `org-footnote`) */
+sup.md-footnote {
+  background-color: var(--zenburn-bg-p1);
+  color: var(--zenburn-cyan);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.md-def-footnote {
+  color: var(--zenburn-fg-05);
+  font-size: 0.9em;
+}
+
+.md-def-name {
+  color: var(--zenburn-cyan);
+}
+
+.md-def-link {
+  color: var(--zenburn-yellow);
+}
+
+.footnotes-area {
+  margin-top: 2em;
+  border-top: 1px solid var(--zenburn-bg-p1);
+  color: var(--zenburn-fg-05);
+  font-size: 0.9em;
+}
+
+/* MathJax */
+.md-math-block {
+  color: var(--zenburn-fg-p1);
+  background-color: transparent;
+}
+
+.md-rawblock-control:not(.md-rawblock-tooltip) {
+  background-color: var(--zenburn-bg-08);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-radius: 4px;
+}
+
+.md-rawblock-tooltip {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-fg-05);
+  border: 1px solid var(--zenburn-bg-p1);
+}
+
+.md-rawblock-on-edit > .md-rawblock-tooltip,
+.md-rawblock:hover > .md-rawblock-container {
+  background-color: var(--zenburn-bg-05);
+}
+
+/* ============================================================================
+ * GitHub-Style Alerts / Callouts (matching Zenburn status & diff colors)
+ * ============================================================================ */
+
+.md-alert {
+  margin: 1em 0;
+  padding: 0.65em 1em;
+  border-left: 4px solid var(--zenburn-blue);
+  border-radius: 0 4px 4px 0;
+  background-color: var(--zenburn-bg-05);
+}
+
+.md-alert-text-note {
+  color: var(--zenburn-blue);
+}
+.md-alert-note {
+  border-left-color: var(--zenburn-blue);
+  background-color: var(--zenburn-bg-05);
+}
+
+.md-alert-text-tip {
+  color: var(--zenburn-green-p3);
+}
+.md-alert-tip {
+  border-left-color: var(--zenburn-green-p1);
+  background-color: rgba(51, 85, 51, 0.35);
+}
+
+.md-alert-text-important {
+  color: var(--zenburn-magenta);
+}
+.md-alert-important {
+  border-left-color: var(--zenburn-magenta);
+  background-color: rgba(220, 140, 195, 0.08);
+}
+
+.md-alert-text-warning {
+  color: var(--zenburn-orange);
+}
+.md-alert-warning {
+  border-left-color: var(--zenburn-orange);
+  background-color: rgba(85, 85, 17, 0.35);
+}
+
+.md-alert-text-caution {
+  color: var(--zenburn-red-p1);
+}
+.md-alert-caution {
+  border-left-color: var(--zenburn-red);
+  background-color: rgba(85, 51, 51, 0.45);
+}
+
+/* ============================================================================
+ * Typora UI Chrome (Sidebar, Search, Menus, Dialogs, Scrollbars)
+ * ============================================================================ */
+
+/* Sidebar */
+#typora-sidebar {
+  background-color: var(--side-bar-bg-color);
+  color: var(--zenburn-fg);
+  border-right: 1px solid var(--zenburn-bg-p1);
+}
+
+.sidebar-tabs {
+  border-bottom: 1px solid var(--zenburn-bg-p1);
+}
+
+.sidebar-tab-btn.active,
+.active-tab-files #info-panel-tab-file,
+.active-tab-outline #info-panel-tab-outline {
+  color: var(--zenburn-yellow);
+  font-weight: 700;
+}
+
+.file-list-item {
+  border-bottom: 1px solid var(--zenburn-bg-p05);
+}
+
+.file-list-item:hover {
+  background-color: var(--item-hover-bg-color);
+  color: var(--item-hover-text-color);
+}
+
+.file-list-item.active {
+  background-color: var(--active-file-bg-color);
+  color: var(--active-file-text-color);
+  border-left: 3px solid var(--active-file-border-color);
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state {
+  color: var(--zenburn-yellow);
+}
+
+.file-node-title {
+  color: var(--zenburn-fg);
+}
+
+.file-library-node.active > .file-node-content {
+  background-color: var(--active-file-bg-color);
+  color: var(--active-file-text-color);
+}
+
+.outline-item:hover {
+  background-color: var(--item-hover-bg-color);
+  color: var(--zenburn-yellow);
+}
+
+.outline-label {
+  color: var(--zenburn-fg);
+}
+
+.outline-h1 > .outline-item .outline-label {
+  color: var(--zenburn-orange);
+}
+
+.outline-h2 > .outline-item .outline-label {
+  color: var(--zenburn-green-p4);
+}
+
+.outline-h3 > .outline-item .outline-label {
+  color: var(--zenburn-blue-1);
+}
+
+#file-library-search-input {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-fg);
+  border: 1px solid var(--zenburn-bg-p1);
+  border-radius: 3px;
+}
+
+#file-library-search-input:focus {
+  border-color: var(--zenburn-yellow);
+}
+
+.sidebar-footer {
+  background-color: var(--zenburn-bg-1);
+  border-top: 1px solid var(--zenburn-bg-p1);
+  color: var(--zenburn-green-p1);
+}
+
+/* Header & Footer (matching Zenburn `mode-line`) */
+header,
+footer.ty-footer {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-green-p1);
+  border-color: var(--zenburn-bg-p1);
+}
+
+.footer-item:hover,
+.sidebar-footer-item:hover {
+  background-color: var(--zenburn-bg-p05);
+  color: var(--zenburn-yellow);
+}
+
+/* Search Panel */
+#md-searchpanel {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-fg);
+  border-bottom: 1px solid var(--zenburn-bg-p1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+#md-searchpanel input {
+  background-color: var(--zenburn-bg);
+  color: var(--zenburn-fg);
+  border: 1px solid var(--zenburn-bg-p2);
+}
+
+#md-searchpanel input:focus {
+  border-color: var(--zenburn-yellow);
+}
+
+.md-search-hit {
+  background-color: var(--zenburn-bg-p2);
+  color: var(--zenburn-yellow-2);
+}
+
+.md-search-hit.md-search-select {
+  background-color: var(--zenburn-yellow);
+  color: var(--zenburn-bg-1);
+}
+
+/* Quick Open */
+#typora-quick-open {
+  background-color: var(--zenburn-bg-1);
+  border: 1px solid var(--zenburn-bg-p2);
+  color: var(--zenburn-fg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+#typora-quick-open-input input {
+  background-color: var(--zenburn-bg);
+  color: var(--zenburn-fg-p1);
+  border: 1px solid var(--zenburn-bg-p1);
+}
+
+.typora-quick-open-item.active,
+.typora-quick-open-item:hover {
+  background-color: var(--zenburn-bg-p05);
+  color: var(--zenburn-yellow);
+}
+
+/* Menus & Dropdowns */
+.context-menu,
+.dropdown-menu {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-fg);
+  border: 1px solid var(--zenburn-bg-p2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.dropdown-menu > li > a {
+  color: var(--zenburn-fg);
+  text-decoration: none;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.dropdown-menu > .active > a {
+  background-color: var(--zenburn-bg-p05);
+  color: var(--zenburn-yellow);
+}
+
+.dropdown-menu .divider {
+  background-color: var(--zenburn-bg-p1);
+}
+
+/* Modals & Buttons */
+.modal-content {
+  background-color: var(--zenburn-bg-05);
+  color: var(--zenburn-fg);
+  border: 1px solid var(--zenburn-bg-p2);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--zenburn-bg-p1);
+}
+
+.btn-default {
+  background-color: var(--zenburn-bg-p1);
+  color: var(--zenburn-fg);
+  border-color: var(--zenburn-bg-p3);
+}
+
+.btn-default:hover {
+  background-color: var(--zenburn-bg-p2);
+  color: var(--zenburn-fg-p1);
+}
+
+.btn-primary {
+  background-color: var(--zenburn-yellow);
+  color: var(--zenburn-bg-1);
+  border-color: var(--zenburn-yellow-2);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--zenburn-orange);
+  border-color: var(--zenburn-orange);
+  color: var(--zenburn-bg-1);
+}
+
+.form-control {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-fg);
+  border-color: var(--zenburn-bg-p2);
+}
+
+.form-control:focus {
+  border-color: var(--zenburn-yellow);
+  box-shadow: none;
+}
+
+/* Mega Menu (Windows/Linux) */
+.megamenu-menu {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-fg);
+  border-right: 1px solid var(--zenburn-bg-p1);
+}
+
+.megamenu-menu-list li a {
+  color: var(--zenburn-fg);
+  text-decoration: none;
+}
+
+.megamenu-menu-list li a:hover,
+.megamenu-menu-list li a.active {
+  background-color: var(--zenburn-bg-p05);
+  color: var(--zenburn-yellow);
+}
+
+.megamenu-content {
+  background-color: var(--zenburn-bg);
+  color: var(--zenburn-fg);
+}
+
+.megamenu-opened header {
+  background-image: none;
+  background-color: var(--zenburn-bg);
+}
+
+.long-btn {
+  border-color: var(--zenburn-bg-p2);
+  background-color: var(--zenburn-bg-05);
+  color: var(--zenburn-fg);
+}
+
+.long-btn:hover {
+  background-color: var(--zenburn-bg-p05);
+  color: var(--zenburn-yellow);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--zenburn-bg-1);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--zenburn-bg-p2);
+  border-radius: 5px;
+  border: 2px solid var(--zenburn-bg-1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--zenburn-fg-1);
+}
+
+/* Tooltip */
+#md-tooltip {
+  background-color: var(--zenburn-bg-p1);
+  color: var(--zenburn-fg);
+  border: 1px solid var(--zenburn-bg-p2);
+}
+
+/* Notification bar */
+#md-notification {
+  background-color: var(--zenburn-bg-1);
+  color: var(--zenburn-fg);
+  border-bottom: 1px solid var(--zenburn-bg-p1);
+}
+
+/* ============================================================================
+ * Print / PDF Export (Light paper-friendly adaptation)
+ * ============================================================================ */
+
+@media print {
+  html,
+  body,
+  content,
+  #write {
+    background-color: #ffffff !important;
+    color: #2b2b2b !important;
+  }
+
+  #write {
+    max-width: none;
+    padding: 0;
+  }
+
+  #write h1 {
+    color: #7c4343;
+    border-bottom-color: #dcdccc;
+  }
+
+  #write h2 {
+    color: #3f5f3f;
+    border-bottom-color: #e5e5db;
+  }
+
+  #write h3 {
+    color: #366060;
+  }
+
+  #write h4 {
+    color: #6f5f2f;
+  }
+
+  #write h5 {
+    color: #4c7073;
+  }
+
+  #write h6 {
+    color: #4f6f4f;
+  }
+
+  a {
+    color: #4c7073;
+    text-decoration-color: #7cb8bb;
+  }
+
+  strong {
+    color: #1f1f1f;
+  }
+
+  em {
+    color: #5c4b2c;
+  }
+
+  blockquote {
+    background-color: #f6f6f0;
+    border-left-color: #7f9f7f;
+    color: #3f3f3f;
+  }
+
+  code,
+  tt {
+    background-color: #f3f3ec;
+    border-color: #dcdccc;
+    color: #366060;
+  }
+
+  .md-fences,
+  .cm-s-inner {
+    background-color: #f6f6f0 !important;
+    border-color: #dcdccc !important;
+    color: #2b2b2b !important;
+  }
+
+  .cm-s-inner .CodeMirror-gutters {
+    background-color: #efefea !important;
+    border-right-color: #dcdccc !important;
+  }
+
+  .cm-s-inner .cm-comment { color: #5f7f5f; }
+  .cm-s-inner .cm-string,
+  .cm-s-inner .cm-string-2 { color: #8c5353; }
+  .cm-s-inner .cm-keyword { color: #6f5f2f; }
+  .cm-s-inner .cm-def,
+  .cm-s-inner .cm-callee { color: #366060; }
+  .cm-s-inner .cm-variable-2,
+  .cm-s-inner .cm-property,
+  .cm-s-inner .cm-attribute { color: #7c4343; }
+  .cm-s-inner .cm-variable-3,
+  .cm-s-inner .cm-type,
+  .cm-s-inner .cm-tag { color: #4c7073; }
+  .cm-s-inner .cm-number,
+  .cm-s-inner .cm-atom { color: #3f5f3f; }
+  .cm-s-inner .cm-meta,
+  .cm-s-inner .cm-qualifier { color: #4c7073; }
+  .cm-s-inner .cm-builtin,
+  .cm-s-inner .cm-variable,
+  .cm-s-inner .cm-operator,
+  .cm-s-inner .cm-bracket,
+  .cm-s-inner .cm-punctuation { color: #2b2b2b; }
+
+  .md-alert {
+    background-color: #f6f6f0 !important;
+  }
+
+  table,
+  table tr,
+  table tr th,
+  table tr td {
+    border-color: #c8c8bc;
+  }
+
+  table thead tr,
+  table tr th {
+    background-color: #efefea;
+    color: #2b2b2b;
+  }
+
+  table tbody tr:nth-child(2n) {
+    background-color: #f9f9f5;
+  }
+}
